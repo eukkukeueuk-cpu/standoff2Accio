@@ -33,8 +33,8 @@ jobs:
       - name: Build x64/Release
         shell: cmd
         run: |
-          msbuild Standoff2Cheat.sln /p:Configuration=Release /p:Platform=x64 /m /verbosity:minimal /p:TreatWarningAsError=false /p:AdditionalOptions=/Zc:externC-
-
+          set CL=/Zc:externC-
+          msbuild Standoff2Cheat.sln /p:Configuration=Release /p:Platform=x64 /m /verbosity:minimal
       - name: Collect artifacts
         shell: pwsh
         run: |
